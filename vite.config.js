@@ -220,7 +220,9 @@ async function handleAPI(request, response) {
     return true;
   }
 
-  const reportMatch = pathname.match(/^\/api\/reports\/([\w-]+)$/);
+  // Vercel 함수와 같은 주소 형식(/api/reports?id=...)도 로컬 미리보기에서 받는다
+  const queryId = pathname === "/api/reports" ? url.searchParams.get("id") : null;
+  const reportMatch = pathname.match(/^\/api\/reports\/([\w-]+)$/) || (queryId && /^[\w-]+$/.test(queryId) ? [queryId, queryId] : null);
   if (reportMatch && ["PATCH", "DELETE"].includes(request.method)) {
     if (!readSession(request)) throw httpError(401, "관리자 로그인이 필요합니다.");
     const id = reportMatch[1];
