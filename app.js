@@ -1,5 +1,6 @@
 import { callAPI } from "./api-client.js";
 import { createTeacherPanel } from "./teacher.js";
+import { officialMedia, embedURL, watchURL, renderMediaList } from "./media.js";
 
 const printerSelect = document.querySelector("#printer-select");
 const reportDeviceNumber = document.querySelector("#report-device-number");
@@ -8,7 +9,7 @@ const reportDescription = document.querySelector("#report-description");
 const buildVolumes = {
   K1C: { label: "Creality K1C", size: "220 × 220 × 250", source: "https://www.creality.com/products/k1c-carbon-3d-printer" },
   "K1 Max": { label: "Creality K1 MAX", size: "300 × 300 × 300", source: "https://www.creality.com/products/creality-k1-max-3d-printer" },
-  "K2 Pro Combo": { label: "Creality K2 Pro Combo", size: "300 × 300 × 300", source: "https://www.creality.com/products/k2-series" },
+  K2: { label: "Creality K2", size: "260 × 260 × 260", source: "https://www.creality.com/products/k2-series-3d-printer" },
   "K2 Plus": { label: "Creality K2 PLUS", size: "350 × 350 × 350", source: "https://www.creality.com/products/creality-k2-plus-cfs-combo" },
 };
 // 교사가 추가한 문제 해결 안내 (구글 시트 '문제해결')
@@ -126,6 +127,57 @@ function setPrinter(model) {
   document.querySelectorAll(".current-printer").forEach((element) => { element.textContent = `Creality ${model}`; });
   updateBuildVolume(model);
   renderGuide();
+  renderStudentMedia(model);
+}
+
+// 사용 안내 화면의 자료 단계: basic(기본편, 학생용) / advanced(고급편, 교사용 자료를 이해 목적으로 공개)
+let studentMediaLevel = "basic";
+
+// 학생용 공식 자료: 사용 안내 화면에는 고른 단계의 자료, 필라멘트 교체 화면에는 기본편의 필라멘트 관련만
+function renderStudentMedia(model) {
+  const media = officialMedia[model] || { student: [], teacher: [] };
+  const items = studentMediaLevel === "advanced" ? media.teacher : media.student;
+  document.querySelector("#student-media").innerHTML = renderMediaList(items, escapeHTML);
+  document.querySelector("#filament-media").innerHTML = renderMediaList(media.student.filter((item) => item.topic === "filament"), escapeHTML);
+  document.querySelectorAll("[data-media-level]").forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.mediaLevel === studentMediaLevel)));
+  document.querySelector("#media-advanced-warning").hidden = studentMediaLevel !== "advanced";
+}
+
+function bindMediaTabs() {
+  document.querySelectorAll("[data-media-level]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      studentMediaLevel = tab.dataset.mediaLevel;
+      renderStudentMedia(printerSelect.value);
+    });
+  });
+}
+
+// 교사용 공식 자료: 학생 화면의 기종 선택과 따로 고른다
+function renderTeacherMedia() {
+  const model = document.querySelector("#teacher-media-model").value;
+  document.querySelector("#teacher-media").innerHTML = renderMediaList(officialMedia[model]?.teacher || [], escapeHTML);
+}
+
+// 영상은 자막을 켠 상태로 창 안에서 재생한다
+function bindVideoDialog() {
+  const dialog = document.querySelector("#video-dialog");
+  const frame = document.querySelector("#video-frame");
+  document.addEventListener("click", (event) => {
+    const card = event.target.closest("[data-video-id]");
+    if (!card) return;
+    const id = card.dataset.videoId;
+    document.querySelector("#video-title").textContent = card.dataset.videoTitle;
+    document.querySelector("#video-caption-note").textContent = card.dataset.videoCaptions === "1"
+      ? "영어 자막이 켜진 상태로 재생돼요. 한국어로 보려면 플레이어의 ⚙ 설정 → 자막 → 자동 번역 → 한국어를 고르세요."
+      : "이 영상은 Creality가 자막을 올리지 않아 자막을 켤 수 없어요. 말보다 화면 위주라 화면만 보고도 따라 할 수 있어요.";
+    document.querySelector("#video-youtube-link").href = watchURL(id);
+    frame.innerHTML = `<iframe src="${embedURL(id)}" title="${escapeHTML(card.dataset.videoTitle)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    dialog.showModal();
+  });
+  document.querySelector("#close-video-dialog").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+  // 창을 닫으면 재생을 멈추도록 iframe을 지운다
+  dialog.addEventListener("close", () => { frame.innerHTML = ""; });
 }
 
 function updateBuildVolume(model) {
@@ -246,6 +298,10 @@ document.querySelector("#today-label").textContent = new Intl.DateTimeFormat("ko
 renderGuide();
 renderSymptoms();
 bindSymptomList();
+bindVideoDialog();
+bindMediaTabs();
+document.querySelector("#teacher-media-model").addEventListener("change", renderTeacherMedia);
+renderTeacherMedia();
 teacherPanel.init();
 renderReports();
 loadGuides();

@@ -1,0 +1,33 @@
+/* Creality 공식 영상·문서 카드와 영상 재생 창 */
+.media-section { margin: 28px 0 8px; }
+.media-heading h2 { margin: 6px 0 4px; font-size: 20px; }
+.media-heading p { margin: 0 0 14px; color: #5f685b; font-size: 13px; line-height: 1.6; }
+.media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.media-card { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 14px; border: 1px solid #e2e7dc; border-radius: 8px; background: #fff; color: #20251f; font: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: border-color .15s, transform .15s; }
+.media-card:hover, .media-card:focus-visible { border-color: #85ac5b; transform: translateY(-1px); }
+.media-card strong { font-size: 14px; line-height: 1.45; }
+.media-kind { color: #4f6c3d; font-size: 11px; font-weight: 700; letter-spacing: .02em; }
+.media-original { color: #7b8376; font-size: 11px; line-height: 1.45; }
+.media-badge { margin-top: auto; padding: 2px 8px; border-radius: 10px; font-size: 11px; }
+.media-badge.cc { background: #e9efdf; color: #3e5a2c; }
+.media-badge.no-cc { background: #f7efe5; color: #8a5d33; }
+.media-badge.doc { background: #eef1ea; color: #5f685b; }
+.media-empty { margin: 0; color: #7b8376; font-size: 13px; }
+.teacher-media-select { max-width: 260px; margin: 10px 0 12px; }
+
+.video-dialog { width: min(880px, calc(100vw - 28px)); max-height: 92vh; padding: 18px; border: 1px solid #dfe5d9; border-radius: 9px; background: #fff; color: #20251f; box-shadow: 0 20px 70px #1118; overflow-y: auto; }
+.video-dialog::backdrop { background: #18201899; backdrop-filter: blur(3px); }
+.video-frame { position: relative; aspect-ratio: 16 / 9; margin-top: 10px; border-radius: 6px; background: #111; overflow: hidden; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-caption-note { margin: 12px 0 6px; color: #5f685b; font-size: 13px; line-height: 1.6; }
+.video-youtube-link { color: #4f6c3d; font-size: 13px; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .media-card { transition: none; } }
+
+/* 사용 안내 화면의 기본편/고급편 탭 */
+.media-tabs { display: flex; gap: 8px; margin: 0 0 12px; flex-wrap: wrap; }
+.media-tab { display: inline-flex; align-items: baseline; gap: 6px; padding: 8px 14px; border: 1px solid #dfe4da; border-radius: 20px; background: #fff; color: #4b5447; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.media-tab small { color: #7b8376; font-size: 11px; font-weight: 500; }
+.media-tab[aria-selected="true"] { border-color: #4f6c3d; background: #4f6c3d; color: #fff; }
+.media-tab[aria-selected="true"] small { color: #e3ecd8; }
+.media-advanced-warning { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 12px; padding: 12px 14px; border: 1px solid #f0d9a8; border-radius: 8px; background: #fff7e3; color: #6d5310; }
+.media-advanced-warning p { margin: 0; font-size: 13px; line-height: 1.6; }

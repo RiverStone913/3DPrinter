@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="./readability.css" />
     <link rel="stylesheet" href="./responsive.css" />
     <link rel="stylesheet" href="./teacher.css" />
+    <link rel="stylesheet" href="./media.css" />
   </head>
   <body>
     <div class="app-shell">
@@ -64,7 +65,7 @@
               <div class="select-wrap"><select id="printer-select" aria-label="사용 중인 프린터 선택">
                 <option value="K1C">Creality K1C</option>
                 <option value="K1 Max">Creality K1 MAX</option>
-                <option value="K2 Pro Combo">Creality K2 Pro Combo</option>
+                <option value="K2">Creality K2</option>
                 <option value="K2 Plus">Creality K2 PLUS</option>
               </select><span class="select-chevron" aria-hidden="true">⌄</span></div>
               <span class="printer-status"><span class="status-dot"></span> 가이드 준비됨</span>
@@ -115,6 +116,15 @@
           </section>
           <div class="guide-alert"><span class="alert-icon">!</span><p><strong>안전 약속</strong> 프린터가 작동 중일 때 <strong class="key-term">노즐과 베드</strong>는 매우 뜨거울 수 있어요. 출력 중인 부품이나 내부를 <strong class="key-term">손으로 만지지 마세요</strong>.</p></div>
           <div class="steps-layout"><div class="steps-list" id="steps-list"></div><aside class="guide-aside"><div class="aside-tag">출력 전 확인</div><h3>출력 전<br />체크리스트</h3><label><input type="checkbox" /><span>담당 선생님께 <strong class="key-term">사용 허가</strong>를 받았어요</span></label><label><input type="checkbox" /><span>출력 공간에 방해물이 없어요</span></label><label><input type="checkbox" /><span><strong class="key-term">파일과 프린터 모델</strong>을 확인했어요</span></label><div class="aside-rule"></div><p>재료나 파일이 확실하지 않으면 출력 전에 담당자에게 확인하세요.</p></aside></div>
+          <section class="media-section" aria-labelledby="student-media-title">
+            <div class="media-heading"><span class="eyebrow muted"><span class="eyebrow-line"></span> Creality 공식 자료 / <span class="current-printer">Creality K1C</span></span><h2 id="student-media-title">영상으로 미리 보기</h2><p>영상은 영어 자막이 켜진 상태로 재생돼요. 기본편은 직접 따라 해도 되는 내용, 고급편은 고장이 났을 때 어떻게 고치는지 이해하기 위한 내용이에요.</p></div>
+            <div class="media-tabs" role="tablist" aria-label="자료 단계">
+              <button class="media-tab" type="button" role="tab" id="media-tab-basic" data-media-level="basic" aria-selected="true" aria-controls="student-media">기본편 <small>따라 해도 돼요</small></button>
+              <button class="media-tab" type="button" role="tab" id="media-tab-advanced" data-media-level="advanced" aria-selected="false" aria-controls="student-media">고급편 <small>보고 이해하기</small></button>
+            </div>
+            <div class="media-advanced-warning" id="media-advanced-warning" hidden><span class="alert-icon">!</span><p><strong>고급편은 보고 이해하는 용도예요.</strong> 분해, 노즐 청소·교체, 레벨링, 보정은 <strong class="key-term">반드시 담당 선생님의 허락을 받고 함께</strong> 하세요. 노즐과 베드는 매우 뜨겁고, 잘못 다루면 프린터가 고장 날 수 있어요.</p></div>
+            <div class="media-grid" id="student-media" role="tabpanel"></div>
+          </section>
           <footer class="page-footer"><span>와우고등학교 / 3D 프린팅 안내</span><span>모델별 화면과 메뉴 이름은 다를 수 있어요.</span></footer>
         </section>
 
@@ -151,6 +161,10 @@
             <article class="procedure-step"><span>04</span><div><h3>화면 안내에 따라 새 필라멘트 넣기</h3><p>프린터 화면의 넣기 안내에 맞춰 필라멘트를 공급 경로에 넣으세요. 화면에서 안내하기 전에는 밀거나 당기지 말고, 완료 표시가 나오는지 확인하세요.</p></div></article>
             <article class="procedure-step"><span>05</span><div><h3>오류가 있으면 멈추고 알리기</h3><p>재료가 들어가지 않거나 오류가 나타나면 반복해서 시도하거나 덮개를 열지 마세요. 화면의 문구를 기록해 담당 선생님에게 알려주세요.</p></div></article>
           </div>
+          <section class="media-section" aria-labelledby="filament-media-title">
+            <div class="media-heading"><span class="eyebrow muted"><span class="eyebrow-line"></span> Creality 공식 자료 / <span class="current-printer">Creality K1C</span></span><h2 id="filament-media-title">필라멘트 교체 영상·문서</h2><p>공식 자료도 화면 안내를 따르는 방법이에요. 필라멘트가 걸려 빠지지 않으면 영상처럼 분해하지 말고 고장 신고를 남겨주세요.</p></div>
+            <div class="media-grid" id="filament-media"></div>
+          </section>
           <div class="help-strip"><span class="help-mark">!</span><p><strong>메뉴를 찾을 수 없거나 필라멘트가 걸렸나요?</strong> 잡아당기지 말고 담당자에게 도움을 요청하세요.</p><a href="#reports" data-page="reports">고장 신고하기 <span>→</span></a></div>
           <a class="back-to-troubleshoot" href="#troubleshoot" data-page="troubleshoot">← 문제 해결 목록으로 돌아가기</a>
           <footer class="page-footer"><span>와우고등학교 / 3D 프린팅 안내</span><span>모델별 메뉴와 장착 방향은 담당자의 안내를 따라주세요.</span></footer>
@@ -272,6 +286,13 @@
               <div class="guide-admin-list" id="guide-admin-list"></div>
             </section>
 
+            <section class="teacher-section" aria-labelledby="teacher-media-title">
+              <div class="teacher-section-head"><span class="eyebrow muted"><span class="eyebrow-line"></span> Creality 공식 자료 / 교사용</span><h2 id="teacher-media-title">점검·수리 영상과 문서</h2></div>
+              <p class="alert-info muted">분해·청소·레벨링처럼 공구가 필요한 작업 자료예요. 학생 화면의 <strong>처음 사용하기 → 고급편</strong>에도 "선생님과 함께" 경고와 함께 같은 목록이 보여요. 기본편 자료는 처음 사용하기·필라멘트 교체 화면에 기종별로 나와요.</p>
+              <div class="teacher-media-select"><label class="field-label" for="teacher-media-model">기종</label><select class="form-control" id="teacher-media-model"><option value="K1C">Creality K1C</option><option value="K1 Max">Creality K1 MAX</option><option value="K2">Creality K2</option><option value="K2 Plus">Creality K2 PLUS</option></select></div>
+              <div class="media-grid" id="teacher-media"></div>
+            </section>
+
             <section class="teacher-section" aria-labelledby="teacher-alert-title">
               <div class="teacher-section-head"><span class="eyebrow muted"><span class="eyebrow-line"></span> 방과 후 알림</span><h2 id="teacher-alert-title">미해결 신고 메일 알림</h2></div>
               <p class="alert-info" id="alert-info"></p>
@@ -299,6 +320,12 @@
           <input class="form-control" id="edit-name" maxlength="40" />
           <div class="edit-dialog-actions"><button class="admin-action-button" id="cancel-edit" type="button">취소</button><button class="admin-action-button primary" type="submit">저장</button></div>
         </form>
+      </dialog>
+      <dialog class="video-dialog" id="video-dialog" aria-labelledby="video-title">
+        <div class="edit-dialog-heading"><div><span class="eyebrow muted">Creality 공식 영상</span><h2 id="video-title">영상</h2></div><button class="dialog-close" id="close-video-dialog" type="button" aria-label="닫기">×</button></div>
+        <div class="video-frame" id="video-frame"></div>
+        <p class="video-caption-note" id="video-caption-note"></p>
+        <a class="video-youtube-link" id="video-youtube-link" href="https://www.youtube.com/" target="_blank" rel="noreferrer">유튜브에서 열기 ↗</a>
       </dialog>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </div>
