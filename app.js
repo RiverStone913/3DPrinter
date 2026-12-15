@@ -1,6 +1,7 @@
 import { callAPI } from "./api-client.js";
 import { createTeacherPanel } from "./teacher.js";
 import { officialMedia, embedURL, watchURL, renderMediaList } from "./media.js";
+import { changelog, currentVersion } from "./changelog.js";
 
 const printerSelect = document.querySelector("#printer-select");
 const reportDeviceNumber = document.querySelector("#report-device-number");
@@ -23,6 +24,7 @@ const pageNames = {
   removal: "출력물 분리",
   reports: "고장 신고",
   teacher: "교사 관리",
+  updates: "업데이트 소식",
 };
 
 const guideSteps = [
@@ -128,6 +130,14 @@ function setPrinter(model) {
   updateBuildVolume(model);
   renderGuide();
   renderStudentMedia(model);
+}
+
+const audienceLabels = { all: "모두", student: "학생", teacher: "교사" };
+
+// 업데이트 소식: changelog.js의 내용을 버전별 카드로 보여 주고, 화면 곳곳의 버전 표시를 맞춘다
+function renderChangelog() {
+  document.querySelectorAll(".app-version").forEach((element) => { element.textContent = `v${currentVersion}`; });
+  document.querySelector("#changelog-list").innerHTML = changelog.map((release, index) => `<article class="changelog-card${index === 0 ? " is-latest" : ""}"><header><span class="changelog-version">v${escapeHTML(release.version)}</span>${index === 0 ? '<span class="changelog-latest">최신</span>' : ""}<time datetime="${escapeHTML(release.date)}">${escapeHTML(release.date.replaceAll("-", "."))}</time></header><h2>${escapeHTML(release.title)}</h2><ul>${release.items.map((item) => `<li><span class="changelog-tag tag-${escapeHTML(item.audience)}">${audienceLabels[item.audience] || "모두"}</span><span>${escapeHTML(item.text)}</span></li>`).join("")}</ul></article>`).join("");
 }
 
 // 사용 안내 화면의 자료 단계: basic(기본편, 학생용) / advanced(고급편, 교사용 자료를 이해 목적으로 공개)
@@ -299,6 +309,7 @@ renderGuide();
 renderSymptoms();
 bindSymptomList();
 bindVideoDialog();
+renderChangelog();
 bindMediaTabs();
 document.querySelector("#teacher-media-model").addEventListener("change", renderTeacherMedia);
 renderTeacherMedia();

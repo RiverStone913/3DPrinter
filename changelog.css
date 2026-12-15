@@ -1,0 +1,21 @@
+/* 업데이트 소식 페이지와 버전 표시 */
+.version-link { color: inherit; text-decoration: none; }
+.version-link:hover .app-version, .version-link:focus-visible .app-version { color: #c7f36b; text-decoration: underline; }
+.home-version-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; color: #60794e; font-size: 12px; text-decoration: none; }
+.home-version-link .app-version { padding: 2px 8px; border-radius: 10px; background: #e9efdf; color: #3e5a2c; font: 11px var(--mono); }
+.home-version-link:hover { text-decoration: underline; }
+
+.changelog-list { display: grid; gap: 14px; }
+.changelog-card { padding: 18px 20px; border: 1px solid #e2e7dc; border-radius: 8px; background: #fff; }
+.changelog-card.is-latest { border-color: #9fbd7c; box-shadow: 0 0 0 3px #eef4e4; }
+.changelog-card header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.changelog-version { font: 600 15px var(--mono); color: #3e5a2c; }
+.changelog-latest { padding: 2px 8px; border-radius: 10px; background: #4f6c3d; color: #fff; font-size: 11px; font-weight: 700; }
+.changelog-card time { margin-left: auto; color: #8a9085; font: 12px var(--mono); }
+.changelog-card h2 { margin: 8px 0 10px; font-size: 18px; letter-spacing: -.4px; }
+.changelog-card ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.changelog-card li { display: flex; align-items: flex-start; gap: 10px; color: #4b5447; font-size: 14px; line-height: 1.6; }
+.changelog-tag { flex: 0 0 auto; min-width: 38px; margin-top: 2px; padding: 1px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; text-align: center; }
+.tag-all { background: #eef1ea; color: #5f685b; }
+.tag-student { background: #e9efdf; color: #3e5a2c; }
+.tag-teacher { background: #f7efe5; color: #8a5d33; }

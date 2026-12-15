@@ -1,5 +1,6 @@
 {
   "name": "wow-high-school-3d-printing-guide",
+  "version": "2.2.0",
   "private": true,
   "type": "module",
   "scripts": {

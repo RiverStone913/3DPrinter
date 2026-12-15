@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="./responsive.css" />
     <link rel="stylesheet" href="./teacher.css" />
     <link rel="stylesheet" href="./media.css" />
+    <link rel="stylesheet" href="./changelog.css" />
   </head>
   <body>
     <div class="app-shell">
@@ -36,7 +37,7 @@
             <strong>안전이 먼저예요</strong>
             <p>뜨거운 부품을 만지거나 프린터를 분해하지 마세요.</p>
           </div>
-          <div class="side-meta"><span class="online-dot"></span> 메이커스페이스 지원 <span>v1.0</span></div>
+          <div class="side-meta"><span class="online-dot"></span> 메이커스페이스 지원 <a class="version-link" href="#updates" data-page="updates" aria-label="업데이트 소식 보기"><span class="app-version">v2.2.0</span></a></div>
         </div>
       </aside>
 
@@ -102,7 +103,14 @@
             <div class="notice-panel"><div class="notice-symbol">i</div><div><strong>처음 이용하는 학생이라면</strong><p>프린터를 만지기 전, 사용 순서와 안전 수칙을 먼저 확인해 주세요.</p></div><a href="#guide" data-page="guide" aria-label="사용 순서 보기">→</a></div>
             <div class="reports-mini"><div class="mini-heading"><div><span class="eyebrow muted">최근 신고</span><h3>최근 신고</h3></div><a href="#reports" data-page="reports">전체 보기 →</a></div><div id="recent-reports" class="recent-list"><div class="empty-reports">아직 등록된 신고가 없어요.</div></div></div>
           </div>
+          <a class="home-version-link" href="#updates" data-page="updates"><span class="app-version">v2.2.0</span> 업데이트 소식 보기 →</a>
           <footer class="page-footer"><span>와우고등학교 / 3D 프린팅 안내</span><span>잘 모르겠다면 무리하지 말고 담당 선생님을 불러주세요.</span></footer>
+        </section>
+
+        <section class="page-section subpage" id="page-updates" aria-labelledby="updates-title" hidden>
+          <div class="subpage-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> 업데이트 소식 / 현재 <span class="app-version">v2.2.0</span></div><h1 id="updates-title">무엇이 바뀌었나요?</h1><p>버전별로 새로 생기거나 바뀐 기능을 정리했어요. 가장 최근 버전이 맨 위에 있어요.</p></div><span class="large-number">UP</span></div>
+          <div class="changelog-list" id="changelog-list"></div>
+          <footer class="page-footer"><span>와우고등학교 / 3D 프린팅 안내</span><span>궁금한 점은 담당 선생님께 물어보세요.</span></footer>
         </section>
 
         <section class="page-section subpage" id="page-guide" aria-labelledby="guide-title" hidden>

@@ -22,3 +22,13 @@
 
 - Apps Script로 옮기기 전 Vercel + Supabase 버전은 `backup/vercel-supabase-766c74e/`에 보관되어 있습니다. 되돌리는 방법은 그 폴더의 `BACKUP-README.md`를 참고하세요.
 - 최상위의 `api/`, `lib/`, `supabase/`, `VERCEL-SUPABASE-SETUP.md`도 그대로 남겨 두었으므로, Vercel 환경 변수와 Supabase 프로젝트를 지우지 않으면 예전 서버 함수도 계속 동작합니다.
+
+## 버전 관리
+
+- 현재 버전과 변경 기록은 `CHANGELOG.md`에 있고, 웹의 **업데이트 소식** 페이지(`#updates`)는 `changelog.js`를 읽어 보여 줍니다.
+- 각 버전에는 git 태그(`v1.0.0`, `v2.0.0` …)가 붙어 있습니다. GitHub 저장소의 **Tags** 화면에서 버전별 소스를 내려받을 수 있습니다.
+- 새 버전을 낼 때 순서
+  1. `changelog.js` 맨 위에 새 버전 항목 추가 (화면의 버전 표시는 자동으로 바뀝니다)
+  2. `CHANGELOG.md`에 같은 내용 추가, `package.json`의 `version` 수정
+  3. 커밋한 뒤 태그 만들기: `git tag -a v2.3.0 -m "v2.3.0 요약"`
+  4. 올리기: `git push origin main` 그리고 `git push origin v2.3.0`
