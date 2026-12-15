@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./readability.css" />
     <link rel="stylesheet" href="./responsive.css" />
+    <link rel="stylesheet" href="./teacher.css" />
   </head>
   <body>
     <div class="app-shell">
@@ -26,6 +27,7 @@
           <a class="nav-link" href="#guide" data-page="guide"><span class="nav-icon">02</span> 처음 사용하기</a>
           <a class="nav-link" href="#troubleshoot" data-page="troubleshoot"><span class="nav-icon">03</span> 문제 해결</a>
           <a class="nav-link" href="#reports" data-page="reports"><span class="nav-icon">04</span> 고장 신고 <span class="nav-count" id="report-count">0</span></a>
+          <a class="nav-link" href="#teacher" data-page="teacher" id="teacher-nav" hidden><span class="nav-icon">05</span> 교사 관리</a>
         </nav>
         <div class="side-bottom">
           <div class="safety-card">
@@ -192,37 +194,112 @@
             <p class="form-footnote">긴급하거나 안전에 문제가 있으면 신고보다 담당 선생님께 먼저 알려주세요.</p>
           </form><aside class="report-side"><div class="report-side-art"><span class="art-ring ring-a"></span><span class="art-ring ring-b"></span><div class="art-sheet"><i></i><i></i><i></i><b>!</b></div></div><span class="aside-tag">신고 처리 순서</span><h3>문제는 알려주면<br />함께 해결할 수 있어요.</h3><ol><li><b>01</b><span>기기 번호와 증상을 적어주세요</span></li><li><b>02</b><span>담당자가 내용을 확인해요</span></li><li><b>03</b><span>안내가 있을 때까지 사용을 멈춰요</span></li></ol><p class="privacy-note">신고 내용은 프린터 관리 목적으로만 사용해 주세요.</p></aside></div>
           <div class="all-reports"><div class="all-reports-head"><div><span class="eyebrow muted">신고 기록</span><h2>신고 목록 <span id="all-report-count">0</span></h2></div></div><div class="report-table-wrap"><div class="report-table-head"><span>기기 번호</span><span>신고 내용</span><span>상태</span><span>등록 일시</span></div><div id="report-list" class="report-list"><div class="empty-reports">아직 신고가 없어요. 문제가 생기면 내용을 남겨주세요.</div></div></div></div>
-          <dialog class="edit-report-dialog" id="edit-report-dialog" aria-labelledby="edit-report-title">
-            <form id="edit-report-form">
-              <div class="edit-dialog-heading"><div><span class="eyebrow muted">관리자 / 신고 수정</span><h2 id="edit-report-title">신고 내용 수정</h2></div><button class="dialog-close" id="close-edit-dialog" type="button" aria-label="닫기">×</button></div>
-              <label class="field-label" for="edit-device-number">기기 번호 <span>*</span></label>
-              <select class="form-control" id="edit-device-number" required><option value="1">1번 기기</option><option value="2">2번 기기</option><option value="3">3번 기기</option><option value="4">4번 기기</option><option value="5">5번 기기</option><option value="6">6번 기기</option><option value="7">7번 기기</option><option value="8">8번 기기</option><option value="9">9번 기기</option><option value="10">10번 기기</option></select>
-              <label class="field-label" for="edit-symptom">문제 유형 <span>*</span></label>
-              <input class="form-control" id="edit-symptom" maxlength="100" required />
-              <label class="field-label" for="edit-description">상황 설명 <span>*</span></label>
-              <textarea class="form-control description-field" id="edit-description" maxlength="500" required></textarea>
-              <label class="field-label" for="edit-name">이름 또는 별명 <small>(선택)</small></label>
-              <input class="form-control" id="edit-name" maxlength="40" />
-              <label class="field-label" for="edit-status">처리 상태 <span>*</span></label>
-              <select class="form-control" id="edit-status" required><option>확인 대기</option><option>확인 중</option><option>해결 완료</option></select>
-              <div class="edit-dialog-actions"><button class="admin-action-button" id="cancel-edit" type="button">취소</button><button class="admin-action-button primary" type="submit">변경 저장</button></div>
-            </form>
-          </dialog>
           <footer class="page-footer"><span>와우고등학교 / 3D 프린팅 안내</span><span>신고 내용에 개인정보를 적지 마세요.</span></footer>
-          <details class="admin-panel" id="admin-tools">
-            <summary class="admin-summary"><span>관리자 기능</span><small>담당자 전용</small></summary>
-            <div class="admin-panel-content">
-              <div class="admin-panel-heading"><div><p>로그인하면 신고 수정, 처리 상태 변경, 삭제를 할 수 있어요.</p></div><span class="admin-lock" aria-hidden="true">⌑</span></div>
+          <div class="admin-panel teacher-entry"><a class="admin-summary" href="#teacher" data-page="teacher"><span id="teacher-entry-text">교사 로그인</span><small>담당 선생님 전용</small></a></div>
+        </section>
+
+        <section class="page-section subpage" id="page-teacher" aria-labelledby="teacher-title" hidden>
+          <div class="subpage-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> 담당 선생님 전용</div><h1 id="teacher-title">교사 관리</h1><p>신고를 한눈에 확인하고 처리 상태와 메모를 남겨요.</p></div><span class="large-number">04</span></div>
+
+          <div class="teacher-login-card" id="teacher-login">
+            <div class="admin-panel-heading"><div><h2>교사 로그인</h2><p>교사명단에 등록된 구글 계정만 관리 기능을 사용할 수 있어요.</p></div><span class="admin-lock" aria-hidden="true">⌑</span></div>
+            <div class="google-login-area"><div id="google-login-button"></div><p class="admin-message" id="google-login-note"></p></div>
+            <details class="emergency-login">
+              <summary>구글 로그인이 안 될 때 · 비상용 암호로 로그인</summary>
               <form class="admin-login-form" id="admin-login-form">
-                <label class="field-label" for="admin-password">관리자 비밀번호</label>
-                <div class="admin-login-controls"><input class="form-control" type="password" id="admin-password" autocomplete="current-password" required placeholder="관리자 비밀번호 입력" /><button class="admin-action-button primary" type="submit">관리자 로그인</button></div>
-                <p class="admin-message" id="admin-message" role="status">관리자만 신고 내용을 수정하거나 삭제할 수 있습니다.</p>
+                <label class="field-label" for="admin-password">비상용 관리자 암호</label>
+                <div class="admin-login-controls"><input class="form-control" type="password" id="admin-password" autocomplete="current-password" required placeholder="비상용 암호 입력" /><button class="admin-action-button primary" type="submit">암호로 로그인</button></div>
               </form>
-              <div class="admin-session" id="admin-session" hidden><span class="admin-session-label"><span class="admin-session-dot"></span> 관리자 로그인됨</span><button class="admin-action-button" id="admin-logout" type="button">로그아웃</button></div>
+            </details>
+            <p class="admin-message" id="admin-message" role="status"></p>
+          </div>
+
+          <div class="teacher-dashboard" id="teacher-dashboard" hidden>
+            <div class="teacher-session-bar">
+              <div><span class="admin-session-label"><span class="admin-session-dot"></span> <span id="teacher-identity"></span></span><small id="teacher-session-meta"></small></div>
+              <div class="teacher-session-actions"><button class="admin-action-button" id="teacher-refresh" type="button">새로고침</button><button class="admin-action-button" id="admin-logout" type="button">로그아웃</button></div>
             </div>
-          </details>
+
+            <div class="teacher-live" id="teacher-live">
+              <span class="live-dot" aria-hidden="true"></span>
+              <div class="teacher-live-copy"><strong>새 신고 알림 <span class="live-status" id="live-status"></span></strong><small id="live-help"></small></div>
+              <small class="live-last" id="live-last-check"></small>
+              <button class="admin-action-button primary" id="enable-notifications" type="button" hidden>브라우저 알림 켜기</button>
+            </div>
+
+            <div class="teacher-alert" id="teacher-alert" role="status" hidden></div>
+
+            <section class="teacher-section" aria-labelledby="teacher-overview-title">
+              <div class="teacher-section-head"><span class="eyebrow muted"><span class="eyebrow-line"></span> 한눈에 보기</span><h2 id="teacher-overview-title">신고 현황</h2></div>
+              <div class="stat-grid" id="teacher-stats"></div>
+              <div class="chart-grid">
+                <div class="chart-card"><h3>기기별 신고 수</h3><p class="chart-caption">막대는 전체 신고 수, 오른쪽에 미해결 건수를 함께 표시해요.</p><div id="device-chart"></div></div>
+                <div class="chart-card"><h3>문제 유형별 신고 수</h3><p class="chart-caption">많이 신고된 순서예요.</p><div id="symptom-chart"></div></div>
+              </div>
+            </section>
+
+            <section class="teacher-section" id="teacher-monitor" aria-labelledby="teacher-monitor-title">
+              <div class="teacher-section-head"><span class="eyebrow muted"><span class="eyebrow-line"></span> 모니터링</span><h2 id="teacher-monitor-title">신고 처리</h2></div>
+              <div class="filter-bar">
+                <label><span>기기</span><select class="form-control" id="filter-device"><option value="">전체 기기</option><option value="1">1번</option><option value="2">2번</option><option value="3">3번</option><option value="4">4번</option><option value="5">5번</option><option value="6">6번</option><option value="7">7번</option><option value="8">8번</option><option value="9">9번</option><option value="10">10번</option></select></label>
+                <label><span>상태</span><select class="form-control" id="filter-status"><option value="">전체 상태</option><option value="unresolved">미해결 전체</option><option value="overdue">24시간 넘은 미해결</option><option>확인 대기</option><option>확인 중</option><option>해결 완료</option></select></label>
+                <label><span>기간</span><select class="form-control" id="filter-period"><option value="">전체 기간</option><option value="today">오늘</option><option value="7">최근 7일</option><option value="30">최근 30일</option></select></label>
+                <label class="filter-keyword"><span>검색</span><input class="form-control" id="filter-keyword" type="search" placeholder="증상·설명·메모 검색" /></label>
+                <button class="admin-action-button" id="filter-reset" type="button">조건 초기화</button>
+              </div>
+              <p class="filter-count" id="filter-count"></p>
+              <div class="teacher-report-list" id="teacher-report-list"></div>
+            </section>
+
+            <section class="teacher-section" aria-labelledby="teacher-guide-title">
+              <div class="teacher-section-head with-action"><div><span class="eyebrow muted"><span class="eyebrow-line"></span> 문제 해결 메뉴</span><h2 id="teacher-guide-title">문제 상황 안내 관리</h2><p>여기서 추가한 안내는 '문제 해결' 화면의 기본 안내 아래에 표시돼요.</p></div><button class="admin-action-button primary" id="guide-new" type="button">+ 새 안내 추가</button></div>
+              <form class="guide-form" id="guide-form" hidden>
+                <h3 id="guide-form-title">새 안내 추가</h3>
+                <label class="field-label" for="tguide-title">제목 <span>*</span></label>
+                <input class="form-control" id="tguide-title" maxlength="60" required placeholder="예: 출력물이 중간에 무너졌어요" />
+                <label class="field-label" for="tguide-intro">설명</label>
+                <input class="form-control" id="tguide-intro" maxlength="300" placeholder="어떤 상황인지 한 문장으로 적어주세요." />
+                <label class="field-label" for="tguide-steps">점검 단계 <span>*</span> <small>(한 줄에 한 단계, 최대 10줄)</small></label>
+                <textarea class="form-control description-field" id="tguide-steps" required placeholder="출력을 멈추고 담당 선생님께 알려주세요.&#10;베드가 식은 뒤 출력물을 분리하세요."></textarea>
+                <label class="field-label" for="tguide-stop">주의 사항</label>
+                <input class="form-control" id="tguide-stop" maxlength="300" placeholder="학생이 하면 안 되는 행동" />
+                <div class="guide-form-row">
+                  <label class="field-label" for="tguide-order">표시 순서 <input class="form-control" id="tguide-order" type="number" min="0" max="9999" value="100" /></label>
+                  <label class="tguide-visible"><input type="checkbox" id="tguide-visible" checked /> 학생 화면에 표시</label>
+                </div>
+                <div class="edit-dialog-actions"><button class="admin-action-button" id="guide-cancel" type="button">취소</button><button class="admin-action-button primary" type="submit">안내 저장</button></div>
+              </form>
+              <div class="guide-admin-list" id="guide-admin-list"></div>
+            </section>
+
+            <section class="teacher-section" aria-labelledby="teacher-alert-title">
+              <div class="teacher-section-head"><span class="eyebrow muted"><span class="eyebrow-line"></span> 방과 후 알림</span><h2 id="teacher-alert-title">미해결 신고 메일 알림</h2></div>
+              <p class="alert-info" id="alert-info"></p>
+              <p class="alert-info muted">신고 처리는 구글 시트의 <strong>신고</strong> 시트에서 직접 처리 상태와 메모를 고쳐도 돼요. 이 화면에 그대로 반영됩니다.</p>
+            </section>
+          </div>
+          <footer class="page-footer"><span>와우고등학교 / 3D 프린팅 안내</span><span>관리 화면 주소는 학생과 공유하지 마세요.</span></footer>
         </section>
       </main>
+
+      <dialog class="edit-report-dialog" id="edit-report-dialog" aria-labelledby="edit-report-title">
+        <form id="edit-report-form">
+          <div class="edit-dialog-heading"><div><span class="eyebrow muted">교사 / 신고 처리</span><h2 id="edit-report-title">처리 메모 · 신고 수정</h2></div><button class="dialog-close" id="close-edit-dialog" type="button" aria-label="닫기">×</button></div>
+          <label class="field-label" for="edit-status">처리 상태 <span>*</span></label>
+          <select class="form-control" id="edit-status" required><option>확인 대기</option><option>확인 중</option><option>해결 완료</option></select>
+          <label class="field-label" for="edit-memo">처리 메모 <small>(학생 신고 목록에도 표시돼요)</small></label>
+          <textarea class="form-control description-field memo-field" id="edit-memo" maxlength="500" placeholder="예: 노즐 교체 완료. 다음 출력부터 사용 가능."></textarea>
+          <label class="field-label" for="edit-device-number">기기 번호 <span>*</span></label>
+          <select class="form-control" id="edit-device-number" required><option value="1">1번 기기</option><option value="2">2번 기기</option><option value="3">3번 기기</option><option value="4">4번 기기</option><option value="5">5번 기기</option><option value="6">6번 기기</option><option value="7">7번 기기</option><option value="8">8번 기기</option><option value="9">9번 기기</option><option value="10">10번 기기</option></select>
+          <label class="field-label" for="edit-symptom">문제 유형 <span>*</span></label>
+          <input class="form-control" id="edit-symptom" maxlength="100" required />
+          <label class="field-label" for="edit-description">상황 설명 <span>*</span></label>
+          <textarea class="form-control description-field" id="edit-description" maxlength="500" required></textarea>
+          <label class="field-label" for="edit-name">이름 또는 별명 <small>(선택)</small></label>
+          <input class="form-control" id="edit-name" maxlength="40" />
+          <div class="edit-dialog-actions"><button class="admin-action-button" id="cancel-edit" type="button">취소</button><button class="admin-action-button primary" type="submit">저장</button></div>
+        </form>
+      </dialog>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </div>
     <script type="module" src="./app.js"></script>

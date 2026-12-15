@@ -1,3 +1,6 @@
+import { callAPI } from "./api-client.js";
+import { createTeacherPanel } from "./teacher.js";
+
 const printerSelect = document.querySelector("#printer-select");
 const reportDeviceNumber = document.querySelector("#report-device-number");
 const reportForm = document.querySelector("#report-form");
@@ -8,10 +11,8 @@ const buildVolumes = {
   "K2 Pro Combo": { label: "Creality K2 Pro Combo", size: "300 × 300 × 300", source: "https://www.creality.com/products/k2-series" },
   "K2 Plus": { label: "Creality K2 PLUS", size: "350 × 350 × 350", source: "https://www.creality.com/products/creality-k2-plus-cfs-combo" },
 };
-const reportStatuses = ["확인 대기", "확인 중", "해결 완료"];
-let adminAuthenticated = false;
-let currentReports = [];
-let editingReportId = null;
+// 교사가 추가한 문제 해결 안내 (구글 시트 '문제해결')
+let customGuides = [];
 
 const pageNames = {
   home: "전체 보기",
@@ -20,6 +21,7 @@ const pageNames = {
   filament: "필라멘트 교체",
   removal: "출력물 분리",
   reports: "고장 신고",
+  teacher: "교사 관리",
 };
 
 const guideSteps = [
@@ -78,9 +80,7 @@ function formatRecentDate(report) {
 async function renderReports() {
   let reports;
   try {
-    const response = await fetch("/api/reports");
-    if (!response.ok) throw new Error("신고 목록을 불러오지 못했습니다.");
-    reports = await response.json();
+    reports = await callAPI("listReports");
     if (!Array.isArray(reports)) throw new Error("신고 목록 형식이 올바르지 않습니다.");
   } catch {
     document.querySelector("#report-count").textContent = "!";
@@ -89,7 +89,7 @@ async function renderReports() {
     document.querySelector("#recent-reports").innerHTML = '<div class="empty-reports">서버 연결을 확인해 주세요.</div>';
     return;
   }
-  currentReports = reports;
+  teacherPanel.onReports(reports);
   document.querySelector("#report-count").textContent = reports.length;
   document.querySelector("#all-report-count").textContent = reports.length;
   const list = document.querySelector("#report-list");
@@ -103,13 +103,9 @@ async function renderReports() {
     const id = escapeHTML(report.id);
     const status = report.status || "확인 대기";
     const statusClass = status === "해결 완료" ? "status-resolved" : status === "확인 중" ? "status-in-progress" : "status-pending";
-    const statusControl = adminAuthenticated
-      ? `<select class="report-status-select ${statusClass}" data-status-report="${id}" aria-label="신고 처리 상태">${reportStatuses.map((item) => `<option${item === status ? " selected" : ""}>${item}</option>`).join("")}</select>`
-      : `<span class="report-status ${statusClass}">${escapeHTML(status)}</span>`;
-    const adminActions = adminAuthenticated
-      ? `<div class="report-admin-actions"><button type="button" data-edit-report="${id}">수정</button><button type="button" class="delete-report" data-delete-report="${id}">삭제</button></div>`
-      : "";
-    return `<div class="report-row"><span class="report-device">${report.deviceNumber ? `${escapeHTML(report.deviceNumber)}번 기기` : "번호 미지정"}</span><div class="report-subject"><strong>${escapeHTML(report.symptom)}</strong><small>${escapeHTML(report.name || "익명")} · ${escapeHTML(report.description)}</small>${adminActions}</div>${statusControl}<span class="report-timestamp">${escapeHTML(formatReportDate(report))}</span></div>`;
+    const statusControl = `<span class="report-status ${statusClass}">${escapeHTML(status)}</span>`;
+    const memo = report.memo ? `<small class="report-memo">처리 메모 · ${escapeHTML(report.memo)}</small>` : "";
+    return `<div class="report-row" data-report-id="${id}"><span class="report-device">${report.deviceNumber ? `${escapeHTML(report.deviceNumber)}번 기기` : "번호 미지정"}</span><div class="report-subject"><strong>${escapeHTML(report.symptom)}</strong><small>${escapeHTML(report.name || "익명")} · ${escapeHTML(report.description)}</small>${memo}</div>${statusControl}<span class="report-timestamp">${escapeHTML(formatReportDate(report))}</span></div>`;
   }).join("");
   recent.innerHTML = reports.slice(0, 2).map((report) => `<div class="recent-item"><span class="recent-dot"></span><strong>${escapeHTML(report.symptom)}</strong><span>${escapeHTML(formatRecentDate(report))}</span></div>`).join("");
 }
@@ -150,16 +146,47 @@ function renderGuide() {
   document.querySelector("#steps-list").innerHTML = guideSteps.map(([number, title, description, tip]) => `<article class="step-card"><span class="step-num">${number}</span><div><h3>${title}</h3><p>${highlight(description.replaceAll("{model}", model))}</p><p class="step-tip">팁 / ${highlight(tip)}</p></div></article>`).join("");
 }
 
+// 기본 안내는 코드에 있는 HTML을 그대로 쓰고, 교사가 추가한 안내는 모두 이스케이프해서 같은 형태로 맞춘다
+function allSymptoms() {
+  const custom = customGuides.map((guide) => ({
+    title: escapeHTML(guide.title),
+    icon: "+",
+    intro: escapeHTML(guide.intro),
+    steps: guide.steps.map(escapeHTML),
+    stop: escapeHTML(guide.stop),
+    custom: true,
+  }));
+  return [...symptoms, ...custom];
+}
+
 function renderSymptoms() {
   const list = document.querySelector("#symptom-list");
-  list.innerHTML = symptoms.map((symptom, index) => `<button class="symptom-button" type="button" data-symptom="${index}"><span class="symptom-glyph" aria-hidden="true">${symptom.icon}</span><span>${symptom.title}</span><span class="symptom-arrow" aria-hidden="true">→</span></button>`).join("");
+  list.innerHTML = allSymptoms().map((symptom, index) => `<button class="symptom-button${symptom.custom ? " is-custom" : ""}" type="button" data-symptom="${index}"><span class="symptom-glyph" aria-hidden="true">${symptom.icon}</span><span>${symptom.title}</span><span class="symptom-arrow" aria-hidden="true">→</span></button>`).join("");
+}
+
+function bindSymptomList() {
+  const list = document.querySelector("#symptom-list");
   list.addEventListener("click", (event) => {
     const button = event.target.closest("[data-symptom]");
     if (!button) return;
     list.querySelectorAll(".symptom-button").forEach((item) => item.classList.toggle("selected", item === button));
-    const symptom = symptoms[Number(button.dataset.symptom)];
-    document.querySelector("#solution-panel").innerHTML = `<div class="solution-content"><span class="solution-kicker">점검 / ${escapeHTML(printerSelect.value)}</span><h2>${symptom.title}</h2><p class="solution-intro">${symptom.intro}</p><div class="solution-steps">${symptom.steps.map((step, index) => `<div class="solution-step"><span>${String(index + 1).padStart(2, "0")}</span><p>${step}</p></div>`).join("")}</div><div class="stop-box"><strong>주의 /</strong> ${symptom.stop}</div></div>`;
+    const symptom = allSymptoms()[Number(button.dataset.symptom)];
+    if (!symptom) return;
+    const intro = symptom.intro ? `<p class="solution-intro">${symptom.intro}</p>` : "";
+    const stop = symptom.stop ? `<div class="stop-box"><strong>주의 /</strong> ${symptom.stop}</div>` : "";
+    const kicker = symptom.custom ? "선생님 추가 안내" : `점검 / ${escapeHTML(printerSelect.value)}`;
+    document.querySelector("#solution-panel").innerHTML = `<div class="solution-content"><span class="solution-kicker">${kicker}</span><h2>${symptom.title}</h2>${intro}<div class="solution-steps">${symptom.steps.map((step, index) => `<div class="solution-step"><span>${String(index + 1).padStart(2, "0")}</span><p>${step}</p></div>`).join("")}</div>${stop}</div>`;
   });
+}
+
+async function loadGuides() {
+  try {
+    const guides = await callAPI("listGuides");
+    customGuides = Array.isArray(guides) ? guides : [];
+  } catch {
+    customGuides = [];
+  }
+  renderSymptoms();
 }
 
 function showToast(message) {
@@ -168,159 +195,6 @@ function showToast(message) {
   toast.classList.add("show");
   window.setTimeout(() => toast.classList.remove("show"), 2600);
 }
-
-function updateAdminPanel(message) {
-  document.querySelector("#admin-tools").open = adminAuthenticated;
-  document.querySelector("#admin-login-form").hidden = adminAuthenticated;
-  document.querySelector("#admin-session").hidden = !adminAuthenticated;
-  if (message !== undefined) document.querySelector("#admin-message").textContent = message;
-}
-
-async function loadAdminSession() {
-  try {
-    const response = await fetch("/api/admin/session", { cache: "no-store" });
-    const session = await response.json();
-    adminAuthenticated = response.ok && session.authenticated === true;
-  } catch {
-    adminAuthenticated = false;
-  }
-  updateAdminPanel();
-  await renderReports();
-}
-
-async function adminRequest(url, options) {
-  const response = await fetch(url, options);
-  const result = await response.json().catch(() => ({}));
-  if (response.status === 401) {
-    adminAuthenticated = false;
-    updateAdminPanel("관리자 로그인이 필요합니다.");
-    await renderReports();
-  }
-  if (!response.ok) throw new Error(result.error || "요청을 처리하지 못했습니다.");
-  return result;
-}
-
-function openEditDialog(id) {
-  const report = currentReports.find((item) => item.id === id);
-  if (!report || !adminAuthenticated) return;
-  editingReportId = id;
-  document.querySelector("#edit-device-number").value = String(report.deviceNumber);
-  document.querySelector("#edit-symptom").value = report.symptom;
-  document.querySelector("#edit-description").value = report.description;
-  document.querySelector("#edit-name").value = report.name || "";
-  document.querySelector("#edit-status").value = report.status || "확인 대기";
-  document.querySelector("#edit-report-dialog").showModal();
-}
-
-document.querySelector("#admin-login-form").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const passwordInput = document.querySelector("#admin-password");
-  const button = form.querySelector('[type="submit"]');
-  const message = document.querySelector("#admin-message");
-  button.disabled = true;
-  message.textContent = "로그인 확인 중이에요.";
-  try {
-    const response = await fetch("/api/admin/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password: passwordInput.value }),
-    });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "로그인하지 못했습니다.");
-    adminAuthenticated = true;
-    passwordInput.value = "";
-    updateAdminPanel("관리자 로그인됨");
-    await renderReports();
-    showToast("관리자 기능을 사용할 수 있어요.");
-  } catch (error) {
-    message.textContent = error.message;
-  } finally {
-    button.disabled = false;
-  }
-});
-
-document.querySelector("#admin-logout").addEventListener("click", async () => {
-  try {
-    await fetch("/api/admin/logout", { method: "POST" });
-  } finally {
-    adminAuthenticated = false;
-    updateAdminPanel("로그아웃했어요.");
-    await renderReports();
-  }
-});
-
-document.querySelector("#report-list").addEventListener("change", async (event) => {
-  const control = event.target.closest("[data-status-report]");
-  if (!control) return;
-  control.disabled = true;
-  try {
-    await adminRequest(`/api/reports?id=${encodeURIComponent(control.dataset.statusReport)}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ status: control.value }),
-    });
-    await renderReports();
-    showToast("신고 처리 상태를 변경했어요.");
-  } catch (error) {
-    showToast(error.message);
-  }
-});
-
-document.querySelector("#report-list").addEventListener("click", async (event) => {
-  const editButton = event.target.closest("[data-edit-report]");
-  if (editButton) {
-    openEditDialog(editButton.dataset.editReport);
-    return;
-  }
-  const deleteButton = event.target.closest("[data-delete-report]");
-  if (!deleteButton || !window.confirm("이 신고를 삭제할까요? 삭제한 신고는 복구할 수 없습니다.")) return;
-  try {
-    await adminRequest(`/api/reports?id=${encodeURIComponent(deleteButton.dataset.deleteReport)}`, { method: "DELETE" });
-    await renderReports();
-    showToast("신고를 삭제했어요.");
-  } catch (error) {
-    showToast(error.message);
-  }
-});
-
-document.querySelector("#edit-report-form").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  if (!form.reportValidity() || !editingReportId) return;
-  const button = form.querySelector('[type="submit"]');
-  button.disabled = true;
-  try {
-    await adminRequest(`/api/reports?id=${encodeURIComponent(editingReportId)}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        deviceNumber: Number(document.querySelector("#edit-device-number").value),
-        symptom: document.querySelector("#edit-symptom").value.trim(),
-        description: document.querySelector("#edit-description").value.trim(),
-        name: document.querySelector("#edit-name").value.trim(),
-        status: document.querySelector("#edit-status").value,
-      }),
-    });
-    document.querySelector("#edit-report-dialog").close();
-    editingReportId = null;
-    await renderReports();
-    showToast("신고 내용을 수정했어요.");
-  } catch (error) {
-    showToast(error.message);
-  } finally {
-    button.disabled = false;
-  }
-});
-
-document.querySelector("#cancel-edit").addEventListener("click", () => {
-  document.querySelector("#edit-report-dialog").close();
-  editingReportId = null;
-});
-document.querySelector("#close-edit-dialog").addEventListener("click", () => {
-  document.querySelector("#edit-report-dialog").close();
-  editingReportId = null;
-});
 
 document.querySelectorAll("[data-page]").forEach((link) => {
   link.addEventListener("click", (event) => {
@@ -341,32 +215,39 @@ reportForm.addEventListener("submit", async (event) => {
   const submitButton = reportForm.querySelector('[type="submit"]');
   submitButton.disabled = true;
   try {
-    const response = await fetch("/api/reports", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    await callAPI("createReport", {
+      report: {
         deviceNumber: Number(reportDeviceNumber.value),
         symptom: document.querySelector("#report-symptom").value,
         description: reportDescription.value.trim(),
         name: document.querySelector("#report-name").value.trim(),
-      }),
+      },
     });
-    if (!response.ok) throw new Error("신고를 저장하지 못했습니다.");
-    await response.json();
     reportForm.reset();
     document.querySelector("#char-count").textContent = "0 / 500";
     await renderReports();
     showToast("신고를 서버에 저장했어요.");
-  } catch {
-    showToast("서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.");
+  } catch (error) {
+    showToast(error.code === "NETWORK" ? "서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요." : error.message);
   } finally {
     submitButton.disabled = false;
   }
 });
 
+const teacherPanel = createTeacherPanel({
+  escapeHTML,
+  formatDate: formatReportDate,
+  showToast,
+  reloadReports: renderReports,
+  reloadGuides: loadGuides,
+});
+
 document.querySelector("#today-label").textContent = new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "short", day: "numeric" }).format(new Date()).toUpperCase();
 renderGuide();
 renderSymptoms();
-loadAdminSession();
+bindSymptomList();
+teacherPanel.init();
+renderReports();
+loadGuides();
 setPrinter(printerSelect.value);
 showPage(location.hash.slice(1) || "home");

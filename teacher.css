@@ -1,0 +1,129 @@
+/* 교사 관리 화면 */
+[hidden] { display: none !important; }
+
+.teacher-entry { margin-top: 12px; }
+.teacher-entry .admin-summary { text-decoration: none; }
+.teacher-entry .admin-summary::before { content: "→"; }
+
+.teacher-login-card, .teacher-section, .teacher-session-bar {
+  margin-bottom: 16px;
+  padding: 18px;
+  border: 1px solid #e2e7dc;
+  border-radius: 8px;
+  background: #fff;
+}
+.teacher-login-card { max-width: 620px; background: #f8f9f5; }
+.teacher-login-card h2 { margin: 0 0 4px; font-size: 19px; }
+.google-login-area { margin-top: 16px; min-height: 44px; }
+.emergency-login { margin-top: 18px; padding-top: 12px; border-top: 1px dashed #dfe4da; }
+.emergency-login summary { color: #6f7a69; font-size: 12px; cursor: pointer; }
+.emergency-login .admin-login-form { margin-top: 10px; }
+
+.teacher-session-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: #f8f9f5; }
+.teacher-session-bar small { display: block; margin-top: 4px; color: #7b8376; font-size: 12px; }
+.teacher-session-actions { display: flex; gap: 8px; }
+
+.teacher-live { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; padding: 12px 16px; border: 1px solid #e2e7dc; border-radius: 8px; background: #fff; }
+.teacher-live-copy { flex: 1; min-width: 220px; }
+.teacher-live-copy strong { font-size: 14px; }
+.teacher-live-copy small { display: block; margin-top: 3px; color: #737b70; font-size: 12px; line-height: 1.5; }
+.live-dot { width: 10px; height: 10px; border-radius: 50%; background: #85ac5b; box-shadow: 0 0 0 4px #e9efdf; animation: live-pulse 2s ease-in-out infinite; }
+.live-status { margin-left: 6px; padding: 2px 8px; border-radius: 10px; background: #eef1ea; color: #4f6c3d; font-size: 11px; }
+.live-status[data-state="denied"] { background: #fbe3df; color: #a23a33; }
+.live-status[data-state="default"] { background: #f7efe5; color: #a4754a; }
+.live-last { color: #8a9085; font-size: 11px; }
+@keyframes live-pulse { 50% { box-shadow: 0 0 0 7px #f1f5ea; } }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+
+.teacher-alert { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; padding: 14px 16px; border: 1px solid #f0d9a8; border-radius: 8px; background: #fff7e3; color: #6d5310; }
+.teacher-alert p { flex: 1; margin: 0; font-size: 13px; line-height: 1.6; }
+.teacher-alert-mark { display: grid; flex: 0 0 26px; width: 26px; height: 26px; place-items: center; border-radius: 50%; background: #806000; color: #fff; font-weight: 800; }
+
+.teacher-section-head { margin-bottom: 14px; }
+.teacher-section-head h2 { margin: 6px 0 0; font-size: 20px; }
+.teacher-section-head p { margin: 6px 0 0; color: #737b70; font-size: 13px; }
+.teacher-section-head.with-action { display: flex; align-items: end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* 한눈에 보기 */
+.stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.stat-tile { display: flex; flex-direction: column; gap: 4px; padding: 14px; border: 1px solid #e4e7df; border-radius: 7px; background: #f8f9f5; }
+.stat-tile.is-warning { border-color: #f0d9a8; background: #fff7e3; }
+.stat-label { color: #6f7a69; font-size: 12px; font-weight: 600; }
+.stat-value { color: #20251f; font: 700 30px/1.1 Manrope, "Noto Sans KR", sans-serif; }
+.stat-value small { margin-left: 3px; color: #82877f; font-size: 13px; font-weight: 600; }
+.stat-note { color: #8a9085; font-size: 11px; }
+
+.chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.chart-card { padding: 14px; border: 1px solid #e4e7df; border-radius: 7px; }
+.chart-card h3 { margin: 0; font-size: 15px; }
+.chart-caption { margin: 4px 0 12px; color: #8a9085; font-size: 11px; }
+.chart-empty { margin: 0; color: #8a9085; font-size: 12px; }
+.bar-chart { display: grid; gap: 6px; }
+.bar-row { display: grid; grid-template-columns: minmax(48px, 32%) minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 24px; border-radius: 4px; }
+.bar-row:hover { background: #f4f7f0; }
+.bar-label { overflow: hidden; color: #4b5446; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.bar-track { height: 12px; border-radius: 0 4px 4px 0; background: #eef1ea; }
+.bar-fill { display: block; height: 100%; border-radius: 0 4px 4px 0; background: #5f7f48; }
+.bar-value { min-width: 24px; color: #20251f; font: 600 12px Manrope, "Noto Sans KR", sans-serif; text-align: right; white-space: nowrap; }
+.bar-value small { color: #806000; font-weight: 600; }
+
+/* 신고 모니터링 */
+.filter-bar { display: flex; align-items: end; gap: 8px; flex-wrap: wrap; }
+.filter-bar label { display: flex; flex-direction: column; gap: 4px; min-width: 120px; color: #6f7a69; font-size: 11px; font-weight: 600; }
+.filter-bar .filter-keyword { flex: 1; min-width: 180px; }
+.filter-bar .form-control { min-height: 40px; margin: 0; }
+.filter-count { margin: 10px 0; color: #7b8376; font-size: 12px; }
+.teacher-report-list { display: grid; gap: 8px; }
+.teacher-report { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid #e4e7df; border-radius: 7px; }
+.teacher-report-main { display: flex; gap: 12px; min-width: 0; }
+.teacher-report-main .report-device { flex: 0 0 auto; font-weight: 700; font-size: 13px; }
+.teacher-report-body { min-width: 0; }
+.teacher-report-body strong { font-size: 15px; }
+.teacher-report-body p { margin: 4px 0; color: #4b5446; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+.teacher-report-body small { color: #7b8376; font-size: 12px; }
+.elapsed { margin-left: 4px; padding: 1px 6px; border-radius: 10px; background: #f7efe5; color: #a4754a; font-size: 11px; }
+.elapsed.is-overdue { background: #fbe3df; color: #a23a33; font-weight: 600; }
+.teacher-memo { margin-top: 8px !important; padding: 7px 9px; border-left: 2px solid #b7cc9e; background: #f0f3eb; font-size: 12px !important; }
+.teacher-memo b { margin-right: 6px; color: #4f6c3d; }
+.teacher-memo span { color: #7b8376; }
+.teacher-memo.is-empty { border-left-color: #dfe4da; background: #f8f9f5; color: #7b8376 !important; }
+.teacher-report-actions { display: flex; flex: 0 0 auto; flex-direction: column; gap: 6px; width: 120px; }
+.teacher-report-actions .report-status-select { max-width: none; font-size: 12px; }
+.admin-action-button.danger { border-color: #eddbd8; color: #a23a33; }
+.report-memo { display: block; margin-top: 4px; color: #4f6c3d !important; }
+
+/* 문제 상황 안내 관리 */
+.guide-form { margin-bottom: 14px; padding: 14px; border: 1px solid #dfe4da; border-radius: 7px; background: #f8f9f5; }
+.guide-form h3 { margin: 0 0 6px; font-size: 15px; }
+.guide-form .form-control { width: 100%; }
+.guide-form-row { display: flex; align-items: end; gap: 16px; flex-wrap: wrap; margin-top: 4px; }
+.guide-form-row .form-control { width: 110px; margin-top: 4px; }
+.guide-visible { display: flex; align-items: center; gap: 6px; min-height: 40px; color: #4b5446; font-size: 13px; }
+.guide-admin-list { display: grid; gap: 8px; }
+.guide-admin-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border: 1px solid #e4e7df; border-radius: 7px; }
+.guide-admin-item strong { display: block; font-size: 14px; }
+.guide-admin-item small { color: #7b8376; font-size: 12px; }
+.guide-admin-item.is-hidden { background: #f6f6f4; opacity: .75; }
+.guide-admin-actions { display: flex; gap: 6px; }
+.symptom-button.is-custom .symptom-glyph { background: #e9efdf; color: #4f6c3d; }
+
+.alert-info { margin: 0 0 8px; color: #4b5446; font-size: 13px; line-height: 1.7; }
+.alert-info.muted { color: #7b8376; font-size: 12px; }
+.memo-field { min-height: 80px; }
+
+@media (max-width: 960px) {
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chart-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .teacher-login-card, .teacher-section, .teacher-session-bar { padding: 14px; }
+  .teacher-report { flex-direction: column; }
+  .teacher-report-main { flex-direction: column; gap: 4px; }
+  .teacher-report-actions { flex-direction: row; flex-wrap: wrap; width: auto; }
+  .teacher-report-actions .report-status-select { width: auto; min-width: 112px; }
+  .filter-bar label { flex: 1 1 calc(50% - 8px); min-width: 0; }
+  .filter-bar .filter-keyword { flex-basis: 100%; }
+  .guide-admin-item { flex-direction: column; align-items: stretch; }
+  .stat-value { font-size: 26px; }
+}

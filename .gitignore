@@ -8,3 +8,5 @@ dist/
 data/reports.json
 data/reports.json.tmp
 *.zip
+data/guides.json
+data/guides.json.tmp
