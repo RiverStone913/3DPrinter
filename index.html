@@ -37,7 +37,7 @@
             <strong>안전이 먼저예요</strong>
             <p>뜨거운 부품을 만지거나 프린터를 분해하지 마세요.</p>
           </div>
-          <div class="side-meta"><span class="online-dot"></span> 메이커스페이스 지원 <a class="version-link" href="#updates" data-page="updates" aria-label="업데이트 소식 보기"><span class="app-version">v2.2.0</span></a></div>
+          <div class="side-meta"><span class="online-dot"></span> 메이커스페이스 지원 <a class="version-link" href="#updates" data-page="updates" aria-label="업데이트 소식 보기"><span class="app-version">v2.3.0</span></a></div>
         </div>
       </aside>
 
@@ -63,7 +63,7 @@
           <div class="printer-panel">
             <div class="panel-label"><span class="tiny-square"></span> 사용할 프린터 선택</div>
             <div class="printer-select-row">
-              <div class="select-wrap"><select id="printer-select" aria-label="사용 중인 프린터 선택">
+              <div class="select-wrap"><select id="printer-select" class="printer-model-select" aria-label="사용 중인 프린터 선택">
                 <option value="K1C">Creality K1C</option>
                 <option value="K1 Max">Creality K1 MAX</option>
                 <option value="K2">Creality K2</option>
@@ -103,18 +103,30 @@
             <div class="notice-panel"><div class="notice-symbol">i</div><div><strong>처음 이용하는 학생이라면</strong><p>프린터를 만지기 전, 사용 순서와 안전 수칙을 먼저 확인해 주세요.</p></div><a href="#guide" data-page="guide" aria-label="사용 순서 보기">→</a></div>
             <div class="reports-mini"><div class="mini-heading"><div><span class="eyebrow muted">최근 신고</span><h3>최근 신고</h3></div><a href="#reports" data-page="reports">전체 보기 →</a></div><div id="recent-reports" class="recent-list"><div class="empty-reports">아직 등록된 신고가 없어요.</div></div></div>
           </div>
-          <a class="home-version-link" href="#updates" data-page="updates"><span class="app-version">v2.2.0</span> 업데이트 소식 보기 →</a>
+          <a class="home-version-link" href="#updates" data-page="updates"><span class="app-version">v2.3.0</span> 업데이트 소식 보기 →</a>
           <footer class="page-footer"><span>와우고등학교 / 3D 프린팅 안내</span><span>잘 모르겠다면 무리하지 말고 담당 선생님을 불러주세요.</span></footer>
         </section>
 
         <section class="page-section subpage" id="page-updates" aria-labelledby="updates-title" hidden>
-          <div class="subpage-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> 업데이트 소식 / 현재 <span class="app-version">v2.2.0</span></div><h1 id="updates-title">무엇이 바뀌었나요?</h1><p>버전별로 새로 생기거나 바뀐 기능을 정리했어요. 가장 최근 버전이 맨 위에 있어요.</p></div><span class="large-number">UP</span></div>
+          <div class="subpage-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> 업데이트 소식 / 현재 <span class="app-version">v2.3.0</span></div><h1 id="updates-title">무엇이 바뀌었나요?</h1><p>버전별로 새로 생기거나 바뀐 기능을 정리했어요. 가장 최근 버전이 맨 위에 있어요.</p></div><span class="large-number">UP</span></div>
           <div class="changelog-list" id="changelog-list"></div>
           <footer class="page-footer"><span>와우고등학교 / 3D 프린팅 안내</span><span>궁금한 점은 담당 선생님께 물어보세요.</span></footer>
         </section>
 
         <section class="page-section subpage" id="page-guide" aria-labelledby="guide-title" hidden>
           <div class="subpage-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> 사용 안내 / <span class="current-printer">Creality K2 Plus</span></div><h1 id="guide-title">처음 사용하기</h1><p>출력 전 확인부터 마무리까지, 한 단계씩 진행해 보세요.</p></div><span class="large-number">01</span></div>
+          <div class="printer-panel guide-printer-panel">
+            <div class="panel-label"><span class="tiny-square"></span> 사용할 프린터 바꾸기</div>
+            <div class="printer-select-row">
+              <div class="select-wrap"><select id="guide-printer-select" class="printer-model-select" aria-label="처음 사용하기 안내를 볼 프린터 선택">
+                <option value="K1C">Creality K1C</option>
+                <option value="K1 Max">Creality K1 MAX</option>
+                <option value="K2">Creality K2</option>
+                <option value="K2 Plus">Creality K2 PLUS</option>
+              </select><span class="select-chevron" aria-hidden="true">⌄</span></div>
+              <span class="printer-note">기종을 바꾸면 아래 안내, 최대 출력 크기, 공식 영상이 함께 바뀌어요.</span>
+            </div>
+          </div>
           <div class="model-note"><span>모델 안내</span> Creality Print 7.3.0 한국어 화면 기준이에요. 네 기종 모두 외부 스풀을 사용하며, 프린터에서 보이는 모델과 같은 프로파일을 선택하세요. 메뉴가 다르면 담당자에게 확인해 주세요.</div>
           <section class="build-volume-panel" aria-labelledby="build-volume-title">
             <div class="build-volume-heading"><div><span class="eyebrow muted"><span class="eyebrow-line"></span> 현재 선택 기종</span><h2 id="build-volume-title">최대 출력 크기</h2></div><span class="volume-selection" id="volume-selection">Creality K1C</span></div>

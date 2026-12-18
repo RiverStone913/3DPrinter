@@ -353,3 +353,7 @@
   .report-form { padding: 16px; }
   .report-table-head, .report-row { grid-template-columns: minmax(0, 1fr) auto; }
 }
+
+/* 처음 사용하기 화면의 기종 바꾸기 (홈 화면 선택 상자와 같은 모양) */
+.guide-printer-panel { margin: 0 0 16px; }
+.guide-printer-panel .printer-note { display: block; margin-left: 0; color: #6f7a69; font-size: 12px; }

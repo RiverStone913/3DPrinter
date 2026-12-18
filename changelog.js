@@ -4,6 +4,15 @@
 
 export const changelog = [
   {
+    version: "2.3.0",
+    date: "2026-12-18",
+    title: "처음 사용하기 화면에서 기종 바꾸기",
+    items: [
+      { audience: "student", text: "처음 사용하기 화면 맨 위에서 바로 기종을 바꿀 수 있어요. 홈 화면으로 돌아가지 않아도 돼요." },
+      { audience: "student", text: "기종을 바꾸면 사용 단계 안내, 최대 출력 크기, 공식 영상·문서가 함께 바뀌고, 홈 화면의 선택도 같이 바뀌어요." },
+    ],
+  },
+  {
     version: "2.2.0",
     date: "2026-12-15",
     title: "업데이트 소식 페이지",

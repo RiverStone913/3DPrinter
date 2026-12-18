@@ -126,6 +126,8 @@ function showPage(page) {
 }
 
 function setPrinter(model) {
+  // 홈 화면과 처음 사용하기 화면의 기종 선택을 항상 같은 값으로 맞춘다
+  document.querySelectorAll(".printer-model-select").forEach((select) => { select.value = model; });
   document.querySelectorAll(".current-printer").forEach((element) => { element.textContent = `Creality ${model}`; });
   updateBuildVolume(model);
   renderGuide();
@@ -268,7 +270,7 @@ document.querySelectorAll("[data-page]").forEach((link) => {
 });
 
 window.addEventListener("hashchange", () => showPage(location.hash.slice(1) || "home"));
-printerSelect.addEventListener("change", () => setPrinter(printerSelect.value));
+document.querySelectorAll(".printer-model-select").forEach((select) => select.addEventListener("change", () => setPrinter(select.value)));
 reportDescription.addEventListener("input", () => { document.querySelector("#char-count").textContent = `${reportDescription.value.length} / 500`; });
 
 reportForm.addEventListener("submit", async (event) => {
